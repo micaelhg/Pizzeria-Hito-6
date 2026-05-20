@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { pizzaCart } from "../utils/pizzas";
 import { valorCL } from "../utils/valorCL";
+import { useContext } from "react";
+import { cartContext } from "../context/cartContext";
+
 
 function Cart() {
-  const [cart, setCart] = useState(pizzaCart);
-
   const disminuirCount = (id) => {
     setCart((prevCart) =>
       prevCart
@@ -23,9 +23,11 @@ function Cart() {
     );
   };
 
-  function calculaTotal() {
+
+  //Funcion que que calcula. total
+  /* function calculaTotal() {
     return cart.reduce((acc, item) => acc + item.price * item.count, 0);
-  }
+  } */
 
   return (
     <div className="container m-4">
@@ -71,7 +73,7 @@ function Cart() {
         ))}
 
         <div className="d-flex justify-content-between align-items-center mt-4">
-          <h2 className="h4 mb-0">Total: ${valorCL(calculaTotal())}</h2>
+          <h2 className="h4 mb-0">Total: ${valorCL(getTotal())}</h2>
           <button type="button" className="btn btn-dark">
             Pagar
           </button>
