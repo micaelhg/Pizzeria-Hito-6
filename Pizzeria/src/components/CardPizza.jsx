@@ -1,8 +1,39 @@
 import Button from "react-bootstrap/Button";
 import Card from "react-bootstrap/Card";
 import { valorCL } from "../utils/valorCL";
+import { useContext } from "react";
+import { CartContext } from "../context/CartContext";
 
-const cardPizza = ({ nombre, precio, ingredientes, img_url }) => {
+
+
+const cardPizza = ({ id, nombre, precio, ingredientes, img_url }) => {
+  const { cart, setCart } = useContext(CartContext);
+
+  const agregaPizza = (id) => {
+    
+    if (cart.some((item)=>item.id===id)) {
+      setCart(
+      cart.map((item) =>
+        item.id === id
+          ? { ...item, count: item.count + 1 }
+          : item
+      ))
+      }
+     else {
+      setCart([
+      ...cart,
+      {
+        id,
+        name: nombre,
+        price: precio,
+        count: 1,
+        img_url,
+      },
+    ]);
+    }
+    
+  };
+  
   return (
     <>
       <Card style={{ width: "25rem" }}>
@@ -16,19 +47,19 @@ const cardPizza = ({ nombre, precio, ingredientes, img_url }) => {
           <hr></hr>
           <div className="text-center">
             <p>Ingredientes:</p>
-            <div className="text-start">
+            <div className="text-start p-2">
               {ingredientes.map((ingrediente, index) => (
                 <li key={index}>{ingrediente}</li>
               ))}
             </div>
-            
-
 
             <hr></hr>
             <Card.Title>Precio ${valorCL(precio)}</Card.Title>
             <div className="d-flex justify-content-between">
               <Button variant="outline-secondary">Ver más 👀</Button>
-              <Button variant="dark">Añadir 🛒</Button>
+              <Button variant="dark" onClick={() => agregaPizza(id)}>
+                Añadir 🛒
+              </Button>
             </div>
           </div>
         </Card.Body>

@@ -1,10 +1,11 @@
-import { useState } from "react";
 import { valorCL } from "../utils/valorCL";
 import { useContext } from "react";
-import { cartContext } from "../context/cartContext";
+import { CartContext } from "../context/CartContext";
 
 
 function Cart() {
+  const {cart, setCart, getTotal} = useContext(CartContext)
+
   const disminuirCount = (id) => {
     setCart((prevCart) =>
       prevCart

@@ -1,21 +1,26 @@
 import {createContext, useState } from "react";
 
-export const cartContext = createContext();
+export const CartContext = createContext();
 
-const cartProvider = ({ children }) => {
+const CartProvider = ({ children }) => {
     //Crea variable que almacena array de pizzas por comprar
     const [ cart, setCart] = useState([]); //Aqui no se que poner como estado inicial.
+    console.log("cartContext render", { cart });
 
     //Calcula y retorna el valor actual del carrito
   const getTotal = () => {
-    return cart.reduce((acc, item) => acc + item.price * item.count, 0);
+    const total = cart.reduce((acc, item) => acc + item.price * item.count, 0);
+    console.log("cartContext getTotal", { cart, total });
+    return total;
   };
 
+  const valueProvider = { cart, setCart, getTotal };
+
   return (
-    <CartContext.Provider value={{ cart, setCart, getTotal }}>
+    <CartContext.Provider value={valueProvider}>
       {children}
     </CartContext.Provider>
   );
 };
 
-export default cartProvider;
+export default CartProvider;

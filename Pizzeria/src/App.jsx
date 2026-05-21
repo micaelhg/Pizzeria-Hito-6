@@ -9,13 +9,13 @@ import Cart from "./pages/Cart";
 import Pizza from "./pages/Pizza";
 import Profile from "./pages/profile";
 import NotFound from "./pages/NotFound";
-import { Routes, Route } from "react-router";
-import { cartProvider } from "../context/cartContext";
+import { Routes, Route } from "react-router-dom";
+import CartProvider from "./context/CartContext";
 
 function App() {
   return (
     <>
-      <cartProvider>
+      <CartProvider>
         <div>
           <NavBar></NavBar>
           <Routes>
@@ -30,7 +30,7 @@ function App() {
           </Routes>
           <Footer></Footer>
         </div>
-      </cartProvider>
+      </CartProvider>
     </>
   );
 }

@@ -3,10 +3,14 @@ import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
 import "./coloresInstitucionales.css";
 import { valorCL } from "../utils/valorCL";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
+import { useContext } from "react";
+import { CartContext } from "../context/CartContext";
 
 function Nbar() {
-  const total = 25000;
+const {getTotal}=useContext(CartContext)
+
+  const total = getTotal();
   const token = true;
   return (
     <>

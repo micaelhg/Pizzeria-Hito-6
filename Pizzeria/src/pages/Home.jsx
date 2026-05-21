@@ -10,7 +10,7 @@ function Home() {
     //llamada a API
     try {
       const obtenerPizzas = async () => {
-        const res = await fetch("http://127.0.0.1:5001/api/pizzas");
+        const res = await fetch("http://127.0.0.1:5000/api/pizzas");
 
         const data = await res.json();
         setPizzas(data);
@@ -25,6 +25,7 @@ function Home() {
     <CardPizza
       //Estas son las props que le pasamos a CardPizza.jsx para que se rendericen en cada card, el metodo .map recorre el arreglo pizzas y por cada pizza crea una card con sus respectivas props
       key={pizza.id}
+      id={pizza.id}
       nombre={pizza.name}
       precio={pizza.price}
       ingredientes={pizza.ingredients}
