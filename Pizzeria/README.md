@@ -2,7 +2,7 @@
 
 Proyecto desarrollado con React y Vite para el curso de Desafio Latam.
 
-En este punto del proyecto se completó el hito 5, enfocado en la implementación de rutas, navegación entre vistas y la creación de la vista de perfil de usuario.
+En este punto del proyecto se completó el hito 6, enfocado en la implementación de Context API para el manejo global del estado del carrito (`CartContext`), además de las mejoras previas en rutas y vistas.
 
 ## Tecnologías
 
@@ -29,6 +29,7 @@ En este punto del proyecto se completó el hito 5, enfocado en la implementació
 - Nueva vista `Profile` para mostrar información del usuario.
 - Vista `NotFound` para rutas no existentes.
 - Uso de enlaces internos con `Link` para evitar recargas de página.
+ - Implementación de Context API con `CartContext` para manejar el estado del carrito de compras (agregar, quitar, actualizar cantidades) de forma global.
 
 ## Estructura principal
 
@@ -64,7 +65,7 @@ npm run dev
 
 ## Estado actual
 
-La navegación principal del proyecto se encuentra configurada en `App.jsx` mediante `Routes` y `Route`. Actualmente se cuenta con las siguientes rutas:
+La navegación principal del proyecto se encuentra configurada en `App.jsx` mediante `Routes` y `Route`. Se agregó `CartContext` usando Context API para centralizar el estado del carrito y facilitar su acceso desde cualquier componente. Actualmente se cuenta con las siguientes rutas:
 
 - `/` y `/home`: vista principal `Home`.
 - `/register`: formulario de registro.
